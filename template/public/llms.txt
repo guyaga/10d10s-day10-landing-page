@@ -1,0 +1,12 @@
+# {{NAME}}
+
+> MISSING: one line with what it is and for whom.
+
+## About
+MISSING: two or three plain sentences.
+
+## Offer
+- MISSING: what is offered, price if public
+
+## Contact
+- Website: https://example.com/

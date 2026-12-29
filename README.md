@@ -1,176 +1,77 @@
 <p align="center">
-  <img src="cover.jpg" alt="Landing Page Builder — Build & Deploy" width="100%">
+  <img src="cover.jpg" alt="Landing Page Builder" width="100%">
 </p>
 
-<h1 align="center">Day 10 — Build & Deploy Landing Pages</h1>
-<p align="center">
-  <strong>10 Days 10 Skills</strong> · Claude Code Course by <a href="https://bestguy.ai">Guy Aga</a>
-</p>
-<p align="center">
-  <img src="https://img.shields.io/badge/Stack-React%20+%20Vite%20+%20Tailwind%20+%20GSAP-E63B2E?style=flat-square" alt="Stack">
-  <img src="https://img.shields.io/badge/Deploy-Netlify-111111?style=flat-square" alt="Netlify">
-  <img src="https://img.shields.io/badge/Level-Beginner-E8E4DD?style=flat-square&labelColor=111111" alt="Beginner">
-</p>
+<h1 align="center">Landing Page Builder</h1>
+<p align="center">A Claude Code skill by <a href="https://bestguy.ai">Guy Aga</a> · part of the web pack</p>
 
----
+**What it makes:** a real landing page, built with you step by step. Claude plans the brand, audience, copy and feel with you, shows **3 visual directions** as images (GPT Image 2.5) for you to pick, designs the other sections in that direction, then builds it in **React + Vite** with a **Convex** backend for the form (and sign-in or data if you need them). It checks the page at desktop and phone width with screenshots and Lighthouse, puts it on a **Netlify draft URL**, and goes live only when you say yes. English or Hebrew (right to left), SEO and `llms.txt` included.
 
-## What is This?
+**What you need:**
+| | Cost | How |
+|---|---|---|
+| Claude Code, Node 20+, Git | free | nodejs.org, git-scm.com |
+| Images for the directions: an **OpenAI API key** *or* **Codex CLI** on a ChatGPT plan | about 5 cents per direction image (about 15 cents for 3), or $0 on your ChatGPT plan | `OPENAI_API_KEY` from platform.openai.com/api-keys (organization verified) · or `npm i -g @openai/codex` then `codex login` |
+| **Netlify** account (hosting) | free tier | `npm i -g netlify-cli` then `netlify login` (browser) |
+| **Convex** account (forms, sign-in, data) | free tier | `npx convex dev` inside the project (browser sign-in on first run) |
+| Optional: the `brand-kit` skill | free | reuses your colours, fonts and logo |
+| Optional: Chrome or Edge | free | for the Lighthouse check |
 
-The grand finale. This skill takes everything you learned in Days 1-9 and puts it together: **build a professional landing page and deploy it live** — all from Claude Code.
+The skill never buys or connects a domain. Your page lives on `<name>.netlify.app` until you decide otherwise.
 
-Tell Claude your brand name, pick a style, and describe what you do. You get a cinematic, animated, SEO-optimized landing page with a live URL.
-
-### What You Get
-
-| Feature | Detail |
-|---------|--------|
-| **4 aesthetic presets** | Organic Tech, Midnight Luxe, Brutalist Signal, Vapor Clinic |
-| **Cinematic animations** | GSAP scroll-triggered reveals, sticky stacking cards, parallax |
-| **Interactive elements** | Shuffler cards, typewriter feeds, animated cursors |
-| **SEO optimized** | Meta tags, Open Graph, JSON-LD structured data |
-| **LLM readable** | `llms.txt` for AI discovery (ChatGPT, Perplexity, etc.) |
-| **One-command deploy** | `netlify deploy --prod --dir=dist` — live in seconds |
-| **AI-generated images** | Hero and section visuals with Gemini (Day 1 skill) |
-
----
-
-## Quick Start
-
-Open Claude Code and say:
-
+**Install** — paste into Claude Code:
 ```
-Build me a landing page for [your brand/business]. 
-I want the [preset name] style.
-My 3 key offerings are: [offering 1], [offering 2], [offering 3].
-The main CTA should be: [what visitors should do].
-Deploy it to Netlify.
+Install the landing-page-builder skill from https://github.com/guyaga/10d10s-day10-landing-page: clone it to ~/.claude/skills/landing-page-builder (or "git pull" there if it exists), then run "node scripts/doctor.mjs" in that folder and walk me through anything it marks, one step at a time, in plain words. Don't deploy anything.
 ```
 
-That's it. Claude handles the rest.
+**First requests to try:**
+- "Build me a landing page for my pottery workshop. People come from Instagram, the goal is to book a trial class."
+- "Use my brand kit and make a waitlist page for our app, in Hebrew."
+- "Show me 3 directions for a page for my coaching business before building anything."
+- "Take the page live." (only after you have seen the draft)
 
 ---
 
-## Prerequisites
+## How it works: four steps, four approvals
 
-- [ ] **Claude Code** (Pro or Max subscription)
-- [ ] **Node.js 20+** ([nodejs.org](https://nodejs.org))
-- [ ] **Netlify account** (free — [netlify.com](https://netlify.com))
-- [ ] **Gemini API Key** (Day 1 — for image generation)
+| Step | What Claude does | What you do |
+|---|---|---|
+| **1. Plan** | Reads your brand kit or site, asks what's missing in one message, writes the sections and real copy, proposes palette, fonts and feel (`plan/board.html` shows it all on one page) | Approve or change |
+| **2. Three directions** | Writes three different ideas ("the page behaves like ___") and generates the first screen of each with GPT Image 2.5 | Pick one, or mix |
+| **3. Sections** | Designs the other sections and the phone screen in the chosen direction, with UX notes (states, interactions, phone layout) | Approve per section |
+| **4. Build** | React + Vite page, Convex form that really saves, SEO + `llms.txt`, screenshots at 1440 and 390, Lighthouse scores, a Netlify **draft** URL | Look, then say "go live" |
 
-### Jargon Buster
+Nothing goes live, and no production data is touched, without your yes.
 
-| Term | Plain English |
-|------|---------------|
-| **Node.js** | A program that runs JavaScript on your computer |
-| **npm** | Installs code packages. Comes with Node.js |
-| **Vite** | Builds your website files. Makes development fast |
-| **React** | A way to build web pages from reusable pieces |
-| **Tailwind** | Style your page using class names, not CSS files |
-| **GSAP** | Makes things animate smoothly on scroll |
-| **Netlify** | Free hosting. Puts your site on the internet |
-| **Deploy** | Upload your built site so anyone can visit it |
-| **Terminal** | The text command line (PowerShell on Windows, Terminal on Mac) |
+## The tools inside
 
----
+| Path | What it is |
+|---|---|
+| `SKILL.md` | The workflow Claude follows |
+| `scripts/doctor.mjs` | Checks Node, Git, the image route, brand-kit, Convex and Netlify logins, Playwright and Lighthouse, and prints the next step |
+| `scripts/directions.mjs` | Makes the direction / section images in parallel (`--dry-run` shows prompts and cost, `--codex` uses your ChatGPT plan) |
+| `scripts/board.mjs` | Turns the plan into one approval page |
+| `scripts/new-project.mjs` | Starts a project from `template/` |
+| `scripts/check.mjs` | Screenshots at 1440 and 390, Lighthouse on phone settings, SEO basics |
+| `template/` | React + Vite starter: SEO head, `llms.txt`, robots, sitemap, Netlify config, Convex `leads` table and a form with sending / success / error states |
+| `references/` | Design rules, the 4 style presets, SEO and llms.txt, the directions file format, Convex and Netlify steps |
 
-## Setup (One Time)
+## Style presets
 
-### Step 1: Install Node.js
+Four starting points from the first version are still here (`references/presets.md`): **Organic Tech**, **Midnight Luxe**, **Brutalist Signal**, **Vapor Clinic**. They seed a direction; your brand kit wins when you have one.
 
-Download from [nodejs.org](https://nodejs.org) (LTS version). Install like any app.
+## Upgrading from the first version
 
-### Step 2: Install Netlify CLI
+`git pull` in `~/.claude/skills/landing-page-builder`. The old one-shot build is replaced by the four-step flow; images now come from GPT Image 2.5 (or Codex) instead of Gemini, and forms save to Convex. Old projects are not touched.
 
-```bash
-npm install -g netlify-cli
-netlify login
-```
+## Troubleshooting
 
-This opens your browser. Sign up / sign in. Free is enough.
+| Problem | Fix |
+|---|---|
+| `doctor` says no image route | Set `OPENAI_API_KEY`, or `npm i -g @openai/codex` and `codex login` |
+| "Organization must be verified" from OpenAI | platform.openai.com → Settings → Organization → Verify, then wait up to 15 minutes |
+| The form says "not connected" | Run `npx convex dev` in the project folder, then restart `npm run dev` |
+| `netlify deploy` asks questions | First time only: choose "Create & configure a new project" |
+| Lighthouse can't run | Install Chrome or Edge; screenshots still work |
 
-### Step 3: Install the Skill
-
-```
-Install the landing-page-builder skill from https://github.com/guyaga/10d10s-day10-landing-page and help me set up Node.js and Netlify CLI for building and deploying landing pages.
-```
-
----
-
-## 4 Aesthetic Presets
-
-| Preset | Feel | Best For |
-|--------|------|----------|
-| **A: Organic Tech** | Research lab meets luxury magazine | Health, biotech, wellness |
-| **B: Midnight Luxe** | Private club meets watchmaker | Finance, luxury, exclusive |
-| **C: Brutalist Signal** | Control room, raw precision | Tech, AI, consulting |
-| **D: Vapor Clinic** | Genome lab meets Tokyo nightclub | SaaS, crypto, innovation |
-
-Or bring your own brand colors from Day 6.
-
----
-
-## What Claude Builds
-
-| Section | What It Does |
-|---------|-------------|
-| **Floating Navbar** | Glass pill nav that morphs on scroll |
-| **Cinematic Hero** | Full-screen with gradient overlay, animated text |
-| **Interactive Features** | 3 micro-UI cards with live animations |
-| **Philosophy** | Manifesto section with word-by-word reveal |
-| **Sticky Protocol** | 3 stacking cards with scroll-pin animations |
-| **Pricing / CTA** | Conversion-focused call to action |
-| **Footer** | System status indicator, nav grid |
-
-Plus: SEO meta tags, JSON-LD schema, `llms.txt` for AI discovery, semantic HTML, accessibility.
-
----
-
-## Deploy to Netlify
-
-After Claude builds the site:
-
-```bash
-npm run build
-netlify deploy --prod --dir=dist
-```
-
-First time: pick "Create a new site". Choose a name.
-
-**Done.** You get a URL like `https://your-brand.netlify.app`.
-
-### Custom Domain
-
-If you own a domain:
-```bash
-netlify domains:add yourdomain.com
-```
-Netlify guides you through DNS setup.
-
----
-
-## Uses All Previous Skills
-
-| Day | Integration |
-|-----|------------|
-| **1** | Generate hero + section images on-brand |
-| **4** | Add narrated video walkthrough |
-| **5** | Embed AI-generated product demo video |
-| **6** | Pull brand profile for instant design |
-| **7** | Create social media posts promoting the page |
-| **9** | Create a matching pitch deck |
-
----
-
-## Links
-
-- [Netlify — Sign Up](https://netlify.com)
-- [Node.js — Download](https://nodejs.org)
-- [Course Page — bestguy.ai](https://bestguy.ai/course/10-days-10-skills)
-- [HTML Skill Guide (Hebrew)](https://bestguy.ai/course/guides/day10-landing-page.html)
-
----
-
-<p align="center">
-  <strong>10 Days 10 Skills</strong> — Claude Code Course<br>
-  <a href="https://bestguy.ai">bestguy.ai</a> · Guy Aga &copy; 2026
-</p>
+<p align="center"><a href="https://bestguy.ai">bestguy.ai</a> · Guy Aga © 2026</p>
