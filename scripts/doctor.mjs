@@ -25,9 +25,9 @@ const major = Number(process.versions.node.split(".")[0]);
 row(major >= 20 ? "ok" : "need", `Node ${process.versions.node}`, "install Node 20+ (LTS) from nodejs.org");
 row(has("git") ? "ok" : "need", "Git", "install Git from git-scm.com");
 
-console.log("\nImages for the 3 directions (one of these)");
+console.log("\nPictures for the 3 direction prototypes (one of these)");
 const key = !!process.env.OPENAI_API_KEY;
-row(key ? "ok" : "opt", "OPENAI_API_KEY (GPT Image 2.5, about 5 cents a direction image)",
+row(key ? "ok" : "opt", "OPENAI_API_KEY (GPT Image 2.5 for the prototype pictures, 1-6 cents an image)",
   "create a key at platform.openai.com/api-keys and set OPENAI_API_KEY (the org must be verified for GPT Image)");
 const codex = has("codex");
 row(codex ? "ok" : "opt", "Codex CLI (images on a ChatGPT plan, no API cost)",
@@ -43,7 +43,8 @@ if (existsSync(bk)) {
     "ask Claude: \"make a brand kit from https://your-site.com\"");
 } else row("opt", "brand-kit skill (reuses your colours, fonts and logo)", "install it from https://github.com/guyaga/brand-kit");
 const firecrawl = has("firecrawl");
-row(firecrawl ? "ok" : "opt", "Firecrawl CLI (reads an existing site)", "npm i -g firecrawl-cli   then   firecrawl login");
+row(firecrawl || process.env.FIRECRAWL_API_KEY ? "ok" : "opt", `Firecrawl ${firecrawl ? "CLI" : process.env.FIRECRAWL_API_KEY ? "API key (FIRECRAWL_API_KEY)" : "CLI"} (reads your site and researches award-winning sites for the directions)`,
+  "npm i -g firecrawl-cli   then   firecrawl login   (browser, free tier). Or set FIRECRAWL_API_KEY. Without it Claude reads pages itself, slower");
 
 console.log("\nBackend: Convex (forms, sign-in, data)");
 const cv = run("npx", ["-y", "convex@latest", "login", "status"], 150000);
@@ -63,8 +64,10 @@ if (has("netlify")) {
 
 console.log("\nChecks (run through npx on first use)");
 const pw = run("npx", ["-y", "playwright@latest", "--version"], 150000);
-row(pw.ok ? "ok" : "opt", `Playwright ${pw.ok ? pw.out.trim().split("\n").pop() : ""} (screenshots at 1440 and 390)`,
+row(pw.ok ? "ok" : "opt", `Playwright ${pw.ok ? pw.out.trim().split("\n").pop() : ""} (prototype recordings, screenshots at 1440 and 390)`,
   "npx playwright install chromium");
+row(has("ffmpeg") ? "ok" : "opt", "ffmpeg (turns the prototype scroll recordings into mp4)",
+  "Windows: winget install Gyan.FFmpeg · Mac: brew install ffmpeg · Linux: sudo apt install ffmpeg. Without it you get .webm files");
 const lh = run("npx", ["-y", "lighthouse@latest", "--version"], 150000);
 row(lh.ok ? "ok" : "opt", `Lighthouse ${lh.ok ? lh.out.trim().split("\n").pop() : ""} (speed, accessibility, SEO)`,
   "needs Chrome or Edge installed; npx -y lighthouse --version");

@@ -1,6 +1,6 @@
 ---
 name: landing-page-builder
-description: Design and build a real landing page or small site with the user, step by step with approvals - (1) plan the brand, audience, offer, copy and feel (from the brand-kit if present) and get a yes, (2) generate 3 visual directions as images with GPT Image 2.5 for the user to pick, (3) design the remaining sections in the chosen direction for approval, (4) build it in React + Vite with a Convex backend for forms, sign-in and data, check it at desktop and phone width with screenshots and Lighthouse, then put it on a Netlify draft URL and go live only after the user says yes. Hebrew (RTL) or English, SEO and llms.txt included. Use when the user wants a landing page, one-page site, product, event, campaign or portfolio page, a "website for my business", or "דף נחיתה".
+description: Design and build a real landing page or small site with the user, step by step with approvals - (1) plan the brand, audience, offer, copy and feel (from the brand-kit if present), (2) research current award-winning sites (Awwwards, FWA) with Firecrawl and build 3 live front-page prototypes that differ in concept and interaction (GSAP, ScrollTrigger, Lenis, three.js, pictures from GPT Image 2.5), with scroll videos and phone screenshots for a fast pick, (3) design the other sections (pricing, FAQ, form, footer) in the chosen direction, (4) build it in React + Vite with a Convex backend for forms, sign-in and data, check it with screenshots and Lighthouse, put it on a Netlify draft URL and go live only after the user says yes. Hebrew (RTL) or English, SEO and llms.txt included. Use when the user wants a landing page, one-page site, product, event, campaign or portfolio page, a "website for my business", an award-level or immersive site, or "דף נחיתה".
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep, Skill, Agent, AskUserQuestion
 ---
 
@@ -8,7 +8,7 @@ allowed-tools: Read, Write, Edit, Bash, Glob, Grep, Skill, Agent, AskUserQuestio
 
 A guided build with four approval gates. Never skip a gate, and never start the next stage before the user says yes.
 
-**Plan → 3 directions → sections → build, check, draft deploy → (yes) → live.**
+**Plan → research + 3 live prototypes → the other sections → build, check, draft deploy → (yes) → live.**
 
 Skill folder: `~/.claude/skills/landing-page-builder` (below: `$SKILL`). Work in a new project folder the user names (default `./<brand>-landing`).
 
@@ -33,29 +33,39 @@ Ask for what is missing in **one** message (AskUserQuestion when available). Mar
 **Show the plan** as one compact message or `node $SKILL/scripts/board.mjs plan/plan.json` (writes `plan/board.html` and opens nothing; give the user the path): audience and goal, the one action, sections with copy, palette swatches, fonts, feel, form and backend needs, MISSING list, optional-later list.
 **Stop. Ask: "Approve the plan, or what should change?"** Save the approved plan as `plan/plan.json`.
 
-## 2. Three visual directions → GATE 2
-Write three ideas that differ **in idea**, not in colour (design-rules §1): "The page behaves like ___, because ___." If another company in the field could use the sentence, look again.
+## 2. Research, then three live front-page prototypes → GATE 2
+A direction is a **complete, immersive front page**, not a hero image: the first screen, the scroll story and the call to action, with real motion, on desktop and phone. The bar is Awwwards Site of the Day / FWA / CSSDA.
 
-For each, one prompt for the first screen (desktop, 16:10), written into `plan/directions.json` (format in `references/directions.md`). Then generate all three in parallel:
+**2a. Research award winners first** (`references/research.md`): scrape the current Awwwards Sites of the Day with the Firecrawl CLI, pick 6-10 that fit the subject, and write `plan/references.md`: per site the award, the stack and **the one technique worth borrowing** (scroll-driven story, pinned scenes, WebGL / three.js, kinetic type, cursor as a tool, drag, horizontal timeline, video scrubbing, page transitions...). Borrow reasoning, never the look.
+
+**2b. Three concepts that differ in idea and in interaction** (design-rules §1): "The page behaves like ___, because ___", each with its own interaction model (`references/prototypes.md` has the table). If two share a model, change one. If a competitor could use the sentence, look again.
+
+**2c. Pictures with GPT Image 2.5**, one shared story world for all three so the comparison is fair: an anchor still, the rest with the anchor as `ref`, then variants the idea needs (e.g. a sketch of the same frame). Write them in a JSON (format in `references/directions.md`, `"quality": "medium"`, `"size": "1536x1024"`) and run:
 ```bash
-node $SKILL/scripts/directions.mjs plan/directions.json            # GPT Image 2.5 Sunburst via OPENAI_API_KEY
-node $SKILL/scripts/directions.mjs plan/directions.json --dry-run  # prints prompts + cost estimate, no call
-node $SKILL/scripts/directions.mjs plan/directions.json --codex    # ChatGPT plan route through Codex CLI, no API cost
+node $SKILL/scripts/directions.mjs plan/shots.json --dry-run   # prompts + cost estimate, no call
+node $SKILL/scripts/directions.mjs plan/shots.json             # GPT Image 2.5 Sunburst via OPENAI_API_KEY (or --codex for the ChatGPT plan)
 ```
-Default is `quality high`, `2048x1280`, about 5 cents an image (the script prints the real cost). Say the total before running. Add `"ref"` paths in the JSON to pass the real logo or product photo.
+Say the total before running (medium 1536x1024 is about 1 cent, about 2 cents with a ref). Video only if the idea needs it and it is cheap.
 
-Look at all three yourself. If two look related, or one fits any company, rewrite and regenerate that one.
-**Stop. Show the three images with their sentence and your recommendation. The user picks one, or mixes ("A's type with C's photo").** Record the choice in `plan/plan.json` (`"direction"`).
+**2d. Build the three prototypes** as plain HTML in `proto/<a|b|c>-<name>/index.html` with GSAP + ScrollTrigger, Lenis, three.js where it serves the idea, the real logo, brand tokens and the plan's copy, Hebrew RTL when the page is Hebrew. Unknown facts stay neutral (never invent a price, date or number). Checklist in `references/prototypes.md`.
 
-## 3. More sections in the chosen direction → GATE 3
-Design the rest of the page as UI/UX, in the chosen direction, using the chosen image as `ref` so the world stays the same:
-- One image per remaining key section (or two sections per tall image): features / proof / offer / form / footer, plus the **phone** first screen (`1024x1536`). Use `directions.mjs` with a new JSON (`"model": "flare"` and `"quality": "medium"` for cheaper drafts).
-- For each section write the UX notes beside it: what the visitor sees first, the interaction (hover, focus, open/close, form states: empty, typing, error, sending, success), and how it collapses at 390 px.
-**Stop. Show the sections with the notes. Ask for approval or changes per section.** Fix and regenerate only what was asked.
+**2e. Capture and look:**
+```bash
+node $SKILL/scripts/capture.mjs proto --out plan/captures --serve
+```
+It records a desktop scroll video (mp4), a phone first screen, tall stitched desktop and phone pages, and console errors, and keeps `http://localhost:4321/<id>/` running. Look at every capture; fix overlaps, unreadable text, sideways scroll on phone, errors; capture again.
+**Stop. Show per direction: the sentence, the borrowed technique, the local URL, the scroll video, the phone screen and the tall page, the cost so far, and your recommendation. The user picks one, or mixes.** Record the choice in `plan/plan.json` (`"direction"`).
+
+## 3. The other sections in the chosen direction → GATE 3
+Design every remaining section **in the chosen prototype's language** (its type, motion and interaction model), as live sections added to that prototype: the offer or pricing / cost, proof, FAQ, the form (waitlist, lead, booking) with all its states (empty, typing, error, sending, success), the footer, plus anything the brief needs (accessibility statement link, privacy).
+- For each section write the UX notes beside it: what the visitor sees first, the interaction, how it collapses at 390 px.
+- New pictures only where a section needs one (`directions.mjs` with the chosen world as `ref`, `"model": "flare"` for cheap drafts).
+- Capture again (`capture.mjs --pages <chosen>`).
+**Stop. Show the sections (URL, video, phone screen, tall page) with the notes. Ask for approval or changes per section.** Fix only what was asked.
 
 ## 4. Build for real, check, draft deploy → GATE 4
 **Stack:** React + Vite (`template/`), plain CSS with design tokens (Tailwind only if the user wants it), GSAP or CSS for the one signature motion, Convex for anything that stores data. Copy the template: `node $SKILL/scripts/new-project.mjs <folder> --name "<Brand>" --lang he|en`, then `npm install`.
-- The images set the feeling, proportion, colour and crop. They are not a blueprint: all text is real text, the logo is the real file, no text inside pictures.
+- The approved prototype is the blueprint for motion and interaction: port its scenes into React components (GSAP `useGSAP` or effects with cleanup), keep its pictures. All text is real text, the logo is the real file, no text inside pictures.
 - Extra photos: GPT Image 2.5 with the chosen direction as `ref`, saved as WebP/AVIF at the size used. Label made-up photos as AI-made where the law or the client needs it.
 - Hebrew: `<html lang="he" dir="rtl">`, logical CSS properties (`margin-inline-start`), Latin names and numbers in `<bdi>`.
 - Phone first. Design 390 px as its own layout.
@@ -68,7 +78,7 @@ Design the rest of the page as UI/UX, in the chosen direction, using the chosen 
 npm run build && npm run preview          # serves dist on http://localhost:4173
 node $SKILL/scripts/check.mjs http://localhost:4173 --out checks
 ```
-`check.mjs` takes full-page screenshots at 1440 and 390 (Playwright) and runs Lighthouse (phone settings) for performance, accessibility, best practices and SEO, and lists missing SEO basics. Open the screenshots next to the chosen direction image and run design-rules §5. Targets: performance 90+, accessibility 95+, SEO 100, nothing scrolls sideways at 360 px, no console errors, keyboard-only works, reduced motion respected. Fix, rebuild, check again. At least one round of changes after looking.
+`check.mjs` takes full-page screenshots at 1440 and 390 (Playwright) and runs Lighthouse (phone settings) for performance, accessibility, best practices and SEO, and lists missing SEO basics. Open the screenshots next to the chosen prototype and run design-rules §5. Targets: performance 90+, accessibility 95+, SEO 100, nothing scrolls sideways at 360 px, no console errors, keyboard-only works, reduced motion respected. Fix, rebuild, check again. At least one round of changes after looking.
 
 **Draft deploy (front end only on Netlify):**
 ```bash

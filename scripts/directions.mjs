@@ -32,7 +32,8 @@ const estimate = { high: 2e-8, medium: 6e-9, low: 1.5e-9 }[quality] * w * h / (m
 
 if (dry) {
   for (const it of items) console.log(`\n[${it.id}] ${it.idea || ""}\n${it.prompt}\nrefs: ${(it.ref || []).join(", ") || "none"}`);
-  console.log(`\n${items.length} image(s), ${model}, ${quality}, ${size}: about $${(estimate * items.length).toFixed(2)} in total (estimate). Nothing was sent.`);
+  const refs = items.reduce((n, it) => n + (it.ref || []).length, 0);
+  console.log(`\n${items.length} image(s), ${model}, ${quality}, ${size}: about $${(estimate * items.length + refs * 0.012).toFixed(2)} in total (estimate, refs included). Nothing was sent.`);
   process.exit(0);
 }
 
