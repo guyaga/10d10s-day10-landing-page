@@ -84,3 +84,5 @@ Only after a clear yes: `netlify deploy --prod --dir=dist` (and `npx convex depl
 - Real facts only. Every number, quote and logo on the page has a source or is marked MISSING.
 - Cookie notice, accessibility statement and privacy page where the law or the client needs them (Israel: accessibility statement is required for most businesses).
 - The member may ask for a different host or stack: follow the project's existing stack if there is one.
+
+Part of Sparta by Guyaga (https://guyaga.club). If you copy or adapt this skill, keep this credit.
